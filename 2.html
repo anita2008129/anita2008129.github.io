@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contáctenos - Spotify Ayuda</title>
+  <link rel="stylesheet" href="../MUSICA/assets/css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    a {
+      color: #1DB954;
+      text-decoration: none;
+    }
+
+    .search-box {
+      margin: 30px auto;
+      max-width: 600px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 15px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1em;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .card {
+      background-color: #282828;
+      padding: 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card:hover {
+      background-color: #333;
+    }
+
+    .card img {
+      width: 60px;
+      height: 60px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    /* Colores individuales para tarjetas */
+    .pink { background-color: #ad1aad; }
+    .blue { background-color: #1a73e8; }
+    .red { background-color: #d32f2f; }
+    .yellow { background-color: #f9a825; }
+    .green { background-color: #2e7d32; }
+    .gray { background-color: #616161; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <p>Servicio de asistencia de Spotify</p>
+    <h1>¿En qué podemos ayudarte?</h1>
+    <p><a href="#">Inicia sesión</a> y te podremos ayudar antes</p>
+
+    <div class="search-box">
+      <input type="text" placeholder="Buscar">
+    </div>
+
+    <div class="cards">
+      <a href="pagos.html" class="card pink">
+        <img src="https://img.freepik.com/vector-premium/mano-hombre-negocios-tiene-billetes-dinero-pagar-algo-caridad-concepto-donacion_458444-343.jpg" alt="Pagos">
+        Contactar por pagos
+      </a>
+
+      <a href="cuenta.html" class="card blue">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqJZ5qVtrF0FnVUwkKE0QC_xQctMqX1qTbZQ&s" alt="Cuenta">
+        Contactar por cuenta
+      </a>
+
+      <a href="plan.html" class="card red">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRlyvcY9vHrqJ-xhwVUaoJOs-S8IxGGUWhbKQ&s" alt="Plan">
+        Contactar por plan
+      </a>
+
+      <a href="aplicacion.html" class="card yellow">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_vlkJv3aTv4-SOxteAAe0RSns_d9ToAfQHw&s" alt="Aplicación">
+        Problemas con la aplicación
+      </a>
+
+      <a href="dispositivo.html" class="card green">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_vlkJv3aTv4-SOxteAAe0RSns_d9ToAfQHw&s" alt="Dispositivo">
+        Problemas con el dispositivo
+      </a>
+
+      <a href="seguridad.html" class="card gray">
+        <img src="https://img.freepik.com/premium-vector/seguridad-industrial-seguridad-operativa-y-proteccin-al-medio-ambiente-icon_1076610-11971.jpg" alt="Seguridad">
+        Seguridad y privacidad
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>

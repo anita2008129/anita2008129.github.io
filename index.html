@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Live Music — Clone</title>
+  <link rel="stylesheet" href="../MUSICA/assets/css/style.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#121212;
+      --panel:#181818;
+      --panel-2:#242424;
+      --text:#fff;
+      --muted:#b3b3b3;
+      --hover:#2a2a2a;
+      --green:#1db954;
+      --sidebar:#000;
+    }
+    html,body{height:100%;}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      overflow-x:hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      position:fixed; inset:0 auto 0 0;
+      width:240px; background:var(--sidebar); border-right:1px solid #0a0a0a;
+      padding:18px 14px; z-index:1000;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .sidebar .brand{
+      display:flex; align-items:center; gap:10px; padding:6px 8px 14px;
+      border-bottom:1px solid #111;
+      margin-bottom:10px;
+    }
+    .sidebar .brand i{font-size:24px; color:var(--text)}
+    .sidebar .brand span{font-weight:700; letter-spacing:.3px;}
+    .side-link{
+      display:flex; align-items:center; gap:12px;
+      padding:10px 12px; color:var(--muted); text-decoration:none; border-radius:8px;
+      font-size:15px;
+    }
+    .side-link:hover,.side-link.active{background:var(--hover); color:var(--text);}
+
+    .scroll-area{overflow:auto; padding-right:4px;}
+    .section-label{
+      margin:12px 8px 4px; color:#999; font-size:12px; text-transform:uppercase; letter-spacing:.08em;
+    }
+
+    /* MAIN */
+    .main{
+      margin-left:240px; padding-bottom:120px; /* espacio para player */
+    }
+    .topbar{
+      position:sticky; top:0; z-index:900;
+      background:var(--panel); border-bottom:1px solid #202020;
+    }
+    .topbar .nav-link{color:var(--muted);}
+    .topbar .nav-link:hover{color:var(--text);}
+    .search{
+      background:#303030; border:none; color:#fff; border-radius:24px; padding:8px 14px; width:320px;
+    }
+
+    .section-title{
+      font-size:20px; font-weight:700; margin:18px 0 10px;
+    }
+
+    .tile{
+      background:var(--panel-2); border-radius:12px; padding:12px;
+      transition:transform .18s ease, background .18s ease; cursor:pointer; height:100%;
+    }
+    .tile:hover{transform:translateY(-3px); background:var(--hover);}
+    .tile img{width:100%; border-radius:8px; aspect-ratio:1/1; object-fit:cover;}
+    .tile .name{margin:.6rem 0 0; font-weight:600; font-size:.95rem;}
+    .tile .sub{color:var(--muted); font-size:.8rem;}
+
+    /* PLAYER */
+    .player{
+      position:fixed; left:240px; right:0; bottom:0; height:100px;
+      background:var(--panel); border-top:1px solid #202020;
+      display:grid; grid-template-columns:320px 1fr 320px; align-items:center; gap:16px; padding:0 18px;
+      z-index:950;
+    }
+    .track{
+      display:flex; align-items:center; gap:12px;
+    }
+    .track img{width:64px; height:64px; border-radius:6px; object-fit:cover;}
+    .track .t1{margin:0; font-size:.95rem; font-weight:600;}
+    .track .t2{margin:0; color:var(--muted); font-size:.8rem;}
+
+    .ctrl{
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+    }
+    .ctrl .buttons{display:flex; align-items:center; gap:16px;}
+    .ctrl .btn-ctl{
+      width:36px; height:36px; border-radius:50%; border:none; background:#2c2c2c; color:#fff;
+      display:grid; place-items:center; font-size:16px;
+    }
+    .ctrl .btn-ctl.play{background:var(--text); color:#000; width:42px; height:42px;}
+    .bar{display:flex; align-items:center; gap:10px; width:100%;}
+    .bar small{color:var(--muted); font-variant-numeric:tabular-nums;}
+    .progress{
+      position:relative; height:6px; background:#3b3b3b; border-radius:4px; flex:1;
+    }
+    .progress::after{
+      content:""; position:absolute; inset:0; width:35%; background:var(--green); border-radius:4px;
+    }
+    .right-controls{display:flex; align-items:center; gap:14px; color:var(--muted);}
+    .vol{width:120px; height:6px; background:#3b3b3b; border-radius:4px; position:relative;}
+    .vol::after{content:""; position:absolute; inset:0; width:60%; background:#ddd; border-radius:4px;}
+    
+    @media (max-width: 992px){
+      .player{grid-template-columns:1fr; height:auto; padding:12px; gap:10px;}
+      .player{left:0; margin-left:0}
+      .main{margin-left:0}
+      .sidebar{position:static; width:100%; height:auto; border-right:0;}
+    }
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <i class="bi bi-broadcast"></i><span>Live Music</span>
+    </div>
+
+    <a class="side-link active" href="#"><i class="bi bi-house-door"></i> Inicio</a>
+    <a class="side-link" href="#"><i class="bi bi-search"></i> Buscar</a>
+    <a class="side-link" href="biblo.html"><i class="bi bi-collection"></i> Tu Biblioteca</a>
+
+    <div class="section-label">Playlist</div>
+    <a class="side-link" href="#"><i class="bi bi-plus-square"></i> Crear lista</a>
+    <a class="side-link" href="#"><i class="bi bi-heart-fill"></i> Canciones que te gustan</a>
+
+   
+  </aside>
+
+  <main class="main">
+    <nav class="topbar py-2 px-3 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-outline-light btn-sm border-0"><i class="bi bi-chevron-left"></i></button>
+        <button class="btn btn-outline-light btn-sm border-0"><i class="bi bi-chevron-right"></i></button>
+      </div>
+      <input class="search" type="search" placeholder="¿Qué quieres reproducir?" />
+      <ul class="nav">
+        <li class="nav-item"><a class="nav-link" href="2.html">Contactenos</a></li>
+        <li class="nav-item"><a class="nav-link" href="descargar.html">Descargar</a></li>
+        <li class="nav-item"><a class="nav-link" href="registro.html">Registrarse</a></li>
+        <li class="nav-item"><a class="nav-link" href="iniciar.html"><i class="bi bi-person-circle me-1"></i>Iniciar sesión</a></li>
+        
+      </ul>
+    </nav>
+
+    <div class="container-fluid px-4 py-3">
+      <div class="d-flex align-items-center justify-content-between">
+        <h4 class="section-title m-0">Enfoque</h4>
+        <a href="#" class="text-decoration-none" style="color:var(--muted)">Mostrar todo</a>
+      </div>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-5 g-3">
+        <div class="col">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBqC2UrIOXvaqaHxwj5vzBI_dJbPa_4kzmaQ&s" alt="">
+            <div class="name">Peaceful </div>
+            <div class="sub">Mueve el cuerpo</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjpLFAIuAwn76Dyoc8VAbqOxq8_rG6x2Rl1Q&s" alt="">
+            <div class="name">Deep Focus</div>
+            <div class="sub">Para concentrarte</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4W61cqIeZQjVnqIGGxegDQDoe4uAdL_ph-g&s" alt="">
+            <div class="name">Instrumental Study</div>
+            <div class="sub">Sonidos suaves</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTF_3l80Q6QyjFPFyzXOa7GutbsYKzbqiorQQ&s" alt="">
+            <div class="name">Jazz Vibes</div>
+            <div class="sub">Vibra y fluye</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQcRidQbvJtNtzC3kPwejie9Ot-P1XLFbignQ9Fouw2dsLQTQNvMAD26mdpaDx9WdgC8v4GseqdASF-3ytwVV3dwQ" alt="">
+            <div class="name">Focus Flow</div>
+            <div class="sub">Mantén el ritmo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center justify-content-between mt-4">
+        <h4 class="section-title m-0">Los mas escuchados</h4>
+        <a href="#" class="text-decoration-none" style="color:var(--muted)">Mostrar todo</a>
+      </div>
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-6 g-3">
+        <div class="col">
+          <div class="tile">
+            <img src="https://cdn-images.dzcdn.net/images/cover/eb3dcd85fc4f0e8a90ef35f26ae39bd1/0x1900-000000-80-0-0.jpg" alt="">
+            <div class="name">Feid</div>
+            <div class="sub">Lo Mejor Del Día</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://e00-elmundo.uecdn.es/assets/multimedia/imagenes/2024/08/23/17244092119274.jpg" alt="">
+            <div class="name">Myke towers </div>
+            <div class="sub">Lo más escuchado del momento.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://www.lanacion.com.ar/resizer/v2/cinco-curiosidades-de-la-vida-de-freddie-Y2QJDBNKSZCIRDVHKV4OKQRX4A.jpg?auth=123ca31e34f2aeadf74560d9ff2dd69677ab9ce7e041e15c2c6822a35889207e&width=420&height=280&quality=70&smart=true" alt="">
+            <div class="name">Rock Classics</div>
+            <div class="sub">Las leyendas del rock.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://upload.wikimedia.org/wikipedia/en/7/76/Vivolm.jpg" alt="">
+            <div class="name">Viva Latino</div>
+            <div class="sub">Los éxitos latinos del momento.</div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="tile">
+            <img src="https://static.independentespanol.com/s3fs-public/thumbnails/image/2018/11/22/10/album-covers.jpg" alt="">
+            <div class="name">All Out 2010s</div>
+            <div class="sub">Los mejores temas de los 2010s.</div>
+          </div>
+        </div>
+         <div class="col">
+          <div class="tile">
+            <img src="https://i.scdn.co/image/ab67616d00001e02761dc2834b2ec66d8ccbc20c" alt="">
+            <div class="name">Chill Hits</div>
+            <div class="sub">Para relajarse y desconectar.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="player">
+    <div class="track">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT0mlZTh-chM_UiwsFMc77ojWbEpeSReDhUWA&s" alt="">
+      <div>
+        <p class="t1">Le Pido A Díos</p>
+        <p class="t2">Feid</p>
+      </div>
+      <i class="bi bi-heart ms-2" style="color:var(--green)"></i>
+    </div>
+
+    <div class="ctrl">
+      <div class="buttons">
+        <button class="btn-ctl"><i class="bi bi-shuffle"></i></button>
+        <button class="btn-ctl"><i class="bi bi-skip-start-fill"></i></button>
+        <button class="btn-ctl play"><i class="bi bi-play-fill fs-4"></i></button>
+        <button class="btn-ctl"><i class="bi bi-skip-end-fill"></i></button>
+        <button class="btn-ctl"><i class="bi bi-repeat"></i></button>
+      </div>
+      <div class="bar">
+        <small>1:21</small>
+        <div class="progress"></div>
+        <small>3:45</small>
+      </div>
+    </div>
+
+    <div class="right-controls justify-content-end">
+      <i class="bi bi-mic"></i>
+      <i class="bi bi-collection-play"></i>
+      <i class="bi bi-speaker"></i>
+      <i class="bi bi-volume-up"></i>
+      <div class="vol"></div>
+      <i class="bi bi-arrows-angle-expand"></i>
+    </div>
+  </footer>
+
+</body>
+</html>

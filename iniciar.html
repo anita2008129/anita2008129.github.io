@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar Sesión - Spotify</title>
+  <link rel="stylesheet" href="../MUSICA/assets/css/style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background-color: #121212;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 40px;
+      background-color: #181818;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      text-align: center;
+    }
+
+    .btn-facebook {
+      background-color: #3b5998;
+      color: white;
+      padding: 12px;
+      border: none;
+      width: 100%;
+      border-radius: 30px;
+      font-size: 14px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #333;
+      margin: 0 10px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 5px;
+      background-color: #333;
+      color: white;
+    }
+
+    .remember-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+
+    .remember-container label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 20px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #ccc;
+      border-radius: 20px;
+      transition: .4s;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 14px;
+      width: 14px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: .4s;
+    }
+
+    input:checked + .slider {
+      background-color: #1DB954;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .btn-login {
+      background-color: #1DB954;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 30px;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .footer-links {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-around;
+      font-size: 12px;
+      color: #b3b3b3;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #b3b3b3;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: white;
+    }
+
+    /* Opcional: marcar la opción actual */
+    .footer-links a.active {
+      border: 1px solid red;
+      padding: 2px 4px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <button class="btn-facebook">INICIAR SESIÓN CON FACEBOOK</button>
+
+    <div class="divider">o</div>
+
+    <input type="text" placeholder="Correo electrónico o nombre de usuario">
+    <input type="password" placeholder="Contraseña">
+
+    <div class="remember-container">
+      <label>
+        Recuérdame
+        <div class="switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </div>
+      </label>
+    </div>
+
+    <button class="btn-login">INICIAR SESIÓN</button>
+  </div>
+
+  <div class="footer-links">6
+    <a href="#">REGISTRARTE</a>
+    <a href="#" class="active">RESTABLECER CONTRASEÑA</a>
+    <a href="#">CONFIGURACIÓN</a>
+  </div>
+
+</body>
+</html>

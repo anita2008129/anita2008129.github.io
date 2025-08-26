@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Tu Biblioteca - Spotify Clone</title>
+  <link rel="stylesheet" href="../MUSICA/assets/css/style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #121212;
+      color: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 15px;
+      background-color: #121212;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h2 {
+      font-size: 20px;
+    }
+
+    .filters {
+      display: flex;
+      overflow-x: auto;
+      padding: 10px 15px;
+      gap: 10px;
+      background-color: #121212;
+    }
+
+    .filters button {
+      padding: 6px 14px;
+      background-color: #333;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .filters .active {
+      background-color: #1DB954;
+      color: black;
+      font-weight: bold;
+    }
+
+    .library-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 15px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 15px;
+      cursor: pointer;
+    }
+
+    .item img, .item .icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 5px;
+      object-fit: cover;
+      background-color: #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .item-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-info .title {
+      font-weight: bold;
+    }
+
+    .item-info .subtitle {
+      font-size: 12px;
+      color: #b3b3b3;
+    }
+
+    /* Mini player */
+    .player-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #181818;
+      padding: 10px 15px;
+      border-top: 1px solid #333;
+    }
+
+    .player-bar img {
+      width: 40px;
+      height: 40px;
+      border-radius: 5px;
+    }
+
+    .player-bar .song-info {
+      flex: 1;
+      margin: 0 10px;
+    }
+
+    .player-bar .song-info .title {
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .player-bar .song-info .artist {
+      font-size: 12px;
+      color: #b3b3b3;
+    }
+
+    /* Bottom nav */
+    nav {
+      display: flex;
+      justify-content: space-around;
+      background-color: #000;
+      padding: 10px 0;
+      border-top: 1px solid #333;
+    }
+
+    nav a {
+      color: #b3b3b3;
+      text-decoration: none;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    nav a.active {
+      color: white;
+    }
+
+    nav a div {
+      font-size: 20px;
+      margin-bottom: 5px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h2>Tu Bibloteca</h2>
+    <div></div>
+  </header>
+
+  <!-- Filters -->
+  <div class="filters">
+    <button class="active">Playlists</button>
+    <button>Artists</button>
+    <button>Albums</button>
+    <button>Podcasts</button>
+  </div>
+
+  <!-- Library List -->
+  <div class="library-list">
+    <div class="item">
+      <div class="icon"></div>
+      <div class="item-info">
+        <div class="title">Liked Songs</div>
+        <div class="subtitle">Playlist • 1834 songs</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="icon"></div>
+      <div class="item-info">
+        <div class="title">New Episodes</div>
+        <div class="subtitle">1 updated today</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="https://i.pravatar.cc/100?img=15" alt="Blas Cantó">
+      <div class="item-info">
+        <div class="title">Blas Cantó</div>
+        <div class="subtitle">Artist</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="https://i.pravatar.cc/100?img=16" alt="NIA">
+      <div class="item-info">
+        <div class="title">NIA</div>
+        <div class="subtitle">Artist</div>
+      </div>
+    </div>
+
+    <div class="item">
+      <img src="https://i.pravatar.cc/100?img=20" alt="Mahmood">
+      <div class="item-info">
+        <div class="title">Mahmood</div>
+        <div class="subtitle">Artist</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Player -->
+  <div class="player-bar">
+    <img src="https://e00-xlk-ue-marca.uecdn.es/uploads/2025/03/21/16724746290185.jpeg" alt="Cover">
+    <div class="song-info">
+      <div class="title">CHEYENNE</div>
+      <div class="artist">Francesca Michielin</div>
+    </div>
+    <div>⏸</div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav>
+    <a href="#">
+      <div></div>
+      Home
+    </a>
+    <a href="#">
+      <div></div>
+      Search
+    </a>
+    <a href="#" class="active">
+      <div></div>
+      Tu Bibloteca
+    </a>
+  </nav>
+
+</body>
+</html>

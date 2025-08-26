@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Spotify UI Clone</title>
+  <link rel="stylesheet" href="../MUSICA/assets/css/style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', sans-serif;
+      background-color: #121212;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    .main-container {
+      display: flex;
+      flex: 1;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background-color: #000;
+      padding: 20px;
+    }
+
+    .sidebar h2 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar li {
+      margin: 15px 0;
+      font-size: 14px;
+      color: #b3b3b3;
+      cursor: pointer;
+    }
+
+    .sidebar li:hover {
+      color: white;
+    }
+
+    .profile {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .profile img {
+      width: 30px;
+      border-radius: 50%;
+    }
+
+    /* MAIN SECTION */
+    .content {
+      flex: 1;
+      padding: 40px;
+      background: linear-gradient(to bottom, #333, #121212);
+    }
+
+    .album-info {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .album-info img {
+      width: 200px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+
+    .album-details {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .album-details h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .album-details p {
+      font-size: 14px;
+      color: #b3b3b3;
+    }
+
+    .green-button {
+      background-color: #1DB954;
+      color: white;
+      padding: 10px 30px;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+      cursor: pointer;
+    }
+
+    .green-button:hover {
+      background-color: #1ed760;
+    }
+
+    /* SONG LIST */
+    .tracklist {
+      margin-top: 40px;
+    }
+
+    .track {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #333;
+      font-size: 14px;
+    }
+
+    .track:hover {
+      background-color: #1a1a1a;
+    }
+
+    .track span {
+      color: #b3b3b3;
+    }
+
+    .track span:first-child {
+      color: white;
+    }
+
+    /* PLAYER */
+    .player {
+      background-color: #181818;
+      height: 90px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+
+    .player .song-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .player .song-info img {
+      width: 50px;
+    }
+
+    .player .controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .player .bar {
+      width: 300px;
+      height: 5px;
+      background-color: #404040;
+      border-radius: 2.5px;
+      overflow: hidden;
+    }
+
+    .player .bar div {
+      width: 30%;
+      height: 100%;
+      background-color: #1DB954;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <h2>Live Music</h2>
+      <ul>
+        <li>Inicio</li>
+        <li>Buscar</li>
+        <li>Tu biblioteca</li>
+      </ul>
+
+      <div class="profile">
+        <img src="https://i.pravatar.cc/30?img=3" alt="Perfil">
+        <span>USUARIO</span>
+      </div>
+    </div> 
+
+    <!-- Content -->
+    <div class="content">
+      <div class="album-info">
+        <img src="https://i.scdn.co/image/ab67616d0000b27382877ed8854250100fb4a3f1" alt="Portada Álbum">
+        <div class="album-details">
+          <span style="color: #1DB954;">Álbum</span>
+          <h1>Ferxxo 100
+</h1>
+          <p>por Feid · 2018 · 6 canciones</p>
+          <button class="green-button">DESCARGAR</button>
+        </div>
+      </div>
+
+      <div class="tracklist">
+        <div class="track"><span>Normal</span><span>3:24</span></div>
+        <div class="track"><span>Lady Mi Amor</span><span>5:02</span></div>
+        <div class="track"><span>Aguante</span><span>5:04</span></div>
+        <div class="track"><span>Luna</span><span>3:53</span></div>
+        <div class="track"><span>classy 101</span><span>5:21</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player -->
+  <div class="player">
+    <div class="song-info">
+      <img src="https://upload.wikimedia.org/wikipedia/en/9/9d/Unknown_album.png" alt="Portada">
+      <div>
+        <div>Vencerás</div>
+        <div style="font-size: 12px; color: #b3b3b3;">Santi Araujo</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      
+      <div class="bar">
+        <div></div>
+      </div>
+      <span style="font-size: 12px;">0:28 / 3:24</span>
+    </div>
+
+    <div>
+      🔉
+    </div>
+  </div>
+
+</body>
+</html>
